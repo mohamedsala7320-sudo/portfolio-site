@@ -26,7 +26,7 @@ data "aws_iam_policy_document" "github_trust" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${local.github_repo}:ref:refs/heads/main"]
+      values   = ["repo:mohamedsala7320-sudo@290454203/portfolio-site@1503572168:ref:refs/heads/main"]
     }
   }
 }
