@@ -1,0 +1,10 @@
+# Terraform (for the next step)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# Editor and OS files
+*.swp
+*.swo
+.DS_Store

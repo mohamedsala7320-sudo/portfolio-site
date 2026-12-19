@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohamed Salah | Cloud DevOps Engineer</title>
+  <meta name="description" content="Portfolio of Mohamed Salah Shawky, Junior Cloud DevOps Engineer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <canvas id="bg"></canvas>
+  <div class="progress" id="progress"></div>
+
+  <header class="nav">
+    <a class="logo" href="#top">MS<span class="dot">.</span></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#journey">Journey</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-text">
+      <span class="pill"><i class="pulse"></i> Open to DevOps Engineer roles</span>
+      <h1>Hi, I'm <span class="grad">Mohamed Salah</span></h1>
+      <p class="role"><span id="typed"></span><i class="caret"></i></p>
+      <p class="sub">I build, automate and ship cloud infrastructure with Kubernetes, Terraform, Jenkins and AWS.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">View Projects</a>
+        <a class="btn" href="Mohamed_Salah_CV.pdf" download>Download CV</a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="frame" id="tilt">
+        <img src="assets/workstation.png" alt="Cloud and DevOps workstation illustration">
+      </div>
+    </div>
+
+    <div class="flow" aria-label="CI/CD pipeline: Git, Jenkins, Trivy, ECR, Argo CD, EKS">
+      <span class="node" style="--d:0s">Git</span><i class="arrow"></i>
+      <span class="node" style="--d:.5s">Jenkins</span><i class="arrow"></i>
+      <span class="node" style="--d:1s">Trivy</span><i class="arrow"></i>
+      <span class="node" style="--d:1.5s">ECR</span><i class="arrow"></i>
+      <span class="node" style="--d:2s">Argo CD</span><i class="arrow"></i>
+      <span class="node" style="--d:2.5s">EKS</span>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>AWS</span><span>Terraform</span><span>Kubernetes</span><span>Docker</span><span>Jenkins</span><span>Argo CD</span><span>Ansible</span><span>Trivy</span><span>Linux</span><span>Python</span><span>C++</span><span>Helm</span><span>Git</span>
+      <span>AWS</span><span>Terraform</span><span>Kubernetes</span><span>Docker</span><span>Jenkins</span><span>Argo CD</span><span>Ansible</span><span>Trivy</span><span>Linux</span><span>Python</span><span>C++</span><span>Helm</span><span>Git</span>
+    </div>
+  </div>
+
+  <section class="stats reveal">
+    <div><b data-count="540" data-suffix="h">0</b><span>NTI Cloud DevOps training</span></div>
+    <div><b data-count="20" data-suffix="+">0</b><span>Hands-on labs</span></div>
+    <div><b data-count="3">0</b><span>Featured projects</span></div>
+    <div><b data-count="6">0</b><span>Stage CI/CD pipeline</span></div>
+  </section>
+
+  <section id="about" class="reveal">
+    <h2>About</h2>
+    <div class="about">
+      <div class="photo"><img src="assets/me.jpg" alt="Mohamed Salah"></div>
+      <div>
+        <p>Junior Cloud DevOps Engineer based in Giza, Egypt. I hold a B.Sc. in Communication and Computer Engineering, and I completed the NTI Cloud DevOps Accelerator (540 hours). This site is itself a DevOps project: hosted on AWS and deployed automatically through a pipeline.</p>
+        <div class="term">
+          <div class="bar"><i></i><i></i><i></i><span>mohamed@devops:~</span></div>
+          <pre><span class="l" style="--i:0"><b>$</b> whoami</span>
+<span class="l" style="--i:1">mohamed-salah-shawky</span>
+<span class="l" style="--i:2"><b>$</b> cat focus.txt</span>
+<span class="l" style="--i:3">cloud · automation · reliability</span>
+<span class="l" style="--i:4"><b>$</b> ./ship-it.sh<i class="caret"></i></span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="journey" class="reveal">
+    <h2>Journey</h2>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="logo-box"><img src="assets/ivolve.png" alt="iVolve" onerror="this.remove()"><span class="fb">iVolve</span></div>
+        <div class="tl-body">
+          <span class="date">2026 · 1 month</span>
+          <h3>iVolve Internship</h3>
+          <p>One month of hands-on DevOps labs covering build tools, Kubernetes, Jenkins CI/CD and GitOps with Argo CD, finished with a final project: CloudDevOpsProject, built from scratch on AWS.</p>
+          <div class="chips"><span>Kubernetes</span><span>Jenkins</span><span>Argo CD</span><span>Terraform</span><span>Ansible</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="logo-box"><img src="assets/nti.png" alt="NTI" onerror="this.remove()"><span class="fb">NTI</span></div>
+        <div class="tl-body">
+          <span class="date">Jul 2026 – Oct 2026</span>
+          <h3>NTI Cloud DevOps Accelerator</h3>
+          <p>A 540-hour hands-on program in Cloud and DevOps, including Terraform infrastructure projects on AWS.</p>
+          <div class="chips"><span>AWS</span><span>Terraform</span><span>Linux</span><span>Docker</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="logo-box"><img src="assets/nub.png" alt="Nahda University" onerror="this.remove()"><span class="fb">B.Sc.</span></div>
+        <div class="tl-body">
+          <span class="date">2019 – 2024</span>
+          <h3>B.Sc. Communication and Computer Engineering</h3>
+          <p>Nahda University (Beni Suef). Coursework: Networking, Cloud Computing, Operating Systems, Cybersecurity, Programming, IoT.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="group">
+        <h3>Cloud &amp; IaC</h3>
+        <div class="chips"><span>AWS</span><span>Terraform</span><span>Ansible</span></div>
+      </div>
+      <div class="group">
+        <h3>Containers &amp; Orchestration</h3>
+        <div class="chips"><span>Docker</span><span>Kubernetes</span><span>Helm</span><span>Argo CD</span></div>
+      </div>
+      <div class="group">
+        <h3>CI/CD &amp; Security</h3>
+        <div class="chips"><span>Jenkins</span><span>Trivy</span><span>Git &amp; GitHub</span><span>Maven</span><span>Gradle</span></div>
+      </div>
+      <div class="group">
+        <h3>Programming</h3>
+        <div class="chips"><span>Python</span><span>C++</span><span>Bash</span></div>
+      </div>
+      <div class="group">
+        <h3>Linux</h3>
+        <div class="chips"><span>RHEL</span><span>Ubuntu</span><span>WSL</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <h2>Projects</h2>
+    <div class="grid">
+
+      <a class="card" href="https://github.com/mohamedsala7320-sudo/CloudDevOpsProject" target="_blank" rel="noopener">
+        <h3>CloudDevOpsProject</h3>
+        <p>End-to-end DevOps project on AWS: a microservices app containerized with Docker, infrastructure built with Terraform modules (VPC, EKS, ECR, Jenkins server), configured with Ansible, built by Jenkins pipelines with Trivy scanning, and deployed to EKS through Argo CD.</p>
+        <span class="stack">Terraform · Ansible · Jenkins · EKS · Argo CD</span>
+      </a>
+
+      <a class="card" href="https://github.com/mohamedsala7320-sudo/Docker-Three-Tier-App" target="_blank" rel="noopener">
+        <h3>Docker-Three-Tier-App</h3>
+        <p>Real-world Docker project: Nginx + Flask + PostgreSQL with custom networks, volumes, Docker Hub push/pull, and Docker Compose.</p>
+        <span class="stack">Docker · Compose · Nginx · Flask · PostgreSQL</span>
+      </a>
+
+      <a class="card" href="https://github.com/mohamedsala7320-sudo/DevOps-Labs" target="_blank" rel="noopener">
+        <h3>DevOps-Labs</h3>
+        <p>Hands-on labs from the NTI Cloud DevOps Accelerator: build tools, Kubernetes, Jenkins and GitOps, each lab with screenshots and a README.</p>
+        <span class="stack">Maven · Gradle · K8s · Jenkins · Argo CD</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section id="certificates" class="reveal">
+    <h2>Certificates &amp; Training</h2>
+    <ul class="list">
+      <li>NTI Cloud DevOps Accelerator (540 hours)</li>
+      <li>Red Hat RHCSA training (RHEL Administration I &amp; II)</li>
+      <li>Red Hat OpenShift training</li>
+      <li>AWS Cloud Practitioner</li>
+      <li>AWS Security Foundations</li>
+    </ul>
+  </section>
+
+  <section id="contact" class="reveal">
+    <h2>Let's talk</h2>
+    <p class="muted">Open to DevOps Engineer roles.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:mohamedsala7320@gmail.com">Email me</a>
+      <a class="btn" href="https://github.com/mohamedsala7320-sudo" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/mohamed-salah7320/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+  <footer>Deployed on AWS with Terraform and GitHub Actions</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
