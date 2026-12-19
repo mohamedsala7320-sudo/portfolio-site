@@ -119,17 +119,38 @@ To verify the full pipeline, I changed the footer text and pushed to `main`. A f
 
 ## Deploy it yourself
 
+**Prerequisites:** an AWS account, Terraform, and the AWS CLI.
+
+**1. Infrastructure (applied locally)**
+
 ```bash
-# 1. Infrastructure
 cd terraform
 terraform init
 terraform plan
 terraform apply
-
-# 2. Configure the GitHub repository variables/secrets used by the workflow
-#    (role ARN, bucket name, distribution ID), then push to main.
-git push origin main
 ```
+
+- The remote state bucket must exist before `terraform init`. Create it first, or change the `backend` block in `versions.tf`.
+- S3 bucket names are globally unique, so change the names in `main.tf`.
+- In `github-oidc.tf`, update the trust policy to your own GitHub repository (see the OIDC troubleshooting section above for the exact `sub` claim format).
+
+**2. Point the workflow at your resources**
+
+Edit the `env` block at the top of `.github/workflows/deploy.yml`:
+
+```yaml
+env:
+  AWS_REGION: <your-region>
+  ROLE_ARN: <output of the Terraform deploy role>
+  BUCKET: <your site bucket>
+  DISTRIBUTION_ID: <your CloudFront distribution ID>
+```
+
+These are plain identifiers, not secrets: authentication happens through OIDC, so no AWS keys are stored in GitHub.
+
+**3. Deploy**
+
+Push to `main`. The workflow syncs the site to S3 and invalidates the CloudFront cache. Changes that only touch `terraform/`, `screenshots/` or `README.md` don't trigger a deploy (`paths-ignore`). You can also run the workflow manually from the Actions tab (`workflow_dispatch`).
 
 ## Roadmap
 
