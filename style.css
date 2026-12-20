@@ -267,3 +267,13 @@ footer { text-align: center; color: var(--muted); padding: 48px 0; font-size: .8
   width: 22px; height: 22px; padding: 3px; margin-right: 8px;
   background: #fff; border-radius: 6px; object-fit: contain; flex: none;
 }
+
+/* Contact buttons with icons */
+.actions { flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: .6rem; transition: all .2s ease; }
+.btn svg { width: 1.15em; height: 1.15em; flex: none; fill: currentColor; }
+.btn:hover { transform: translateY(-3px); }
+.btn.wa:hover { color: #25d366; border-color: #25d366; box-shadow: 0 8px 26px rgba(37, 211, 102, .35); }
+.btn.gh:hover { color: #fff; border-color: #fff; box-shadow: 0 8px 26px rgba(255, 255, 255, .22); }
+.btn.li:hover { color: #4aa3ff; border-color: #0a66c2; box-shadow: 0 8px 26px rgba(10, 102, 194, .45); }
+.btn.x:hover { color: #fff; border-color: #fff; box-shadow: 0 8px 26px rgba(255, 255, 255, .22); }
