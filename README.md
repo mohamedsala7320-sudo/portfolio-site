@@ -152,6 +152,40 @@ These are plain identifiers, not secrets: authentication happens through OIDC, s
 
 Push to `main`. The workflow syncs the site to S3 and invalidates the CloudFront cache. Changes that only touch `terraform/`, `screenshots/` or `README.md` don't trigger a deploy (`paths-ignore`). You can also run the workflow manually from the Actions tab (`workflow_dispatch`).
 
+## Monitoring & Click Tracking
+
+The site tracks visits and button clicks with a small serverless backend, and everything is monitored from a CloudWatch dashboard provisioned with Terraform.
+
+```mermaid
+flowchart LR
+    V[Visitor] --> CF[CloudFront + S3]
+    CF -- tracker.js --> API[API Gateway]
+    API --> L[Lambda]
+    L --> DDB[(DynamoDB)]
+    L -- EMF metrics --> CW[CloudWatch]
+    CF -- metrics --> CW
+    CW --> D[Dashboard]
+```
+
+### How it works
+- `tracker.js` sends one `visit` per session, plus a click event for any element with a `data-track` attribute.
+- API Gateway (HTTP API) forwards `POST /click` to a Python Lambda, which increments a counter in DynamoDB (on-demand).
+- The Lambda also emits a custom CloudWatch metric (`Portfolio/Clicks`, dimension `Button`) using Embedded Metric Format.
+- The Lambda only accepts a fixed allow-list of button names.
+
+### Dashboard
+![CloudWatch dashboard](screenshots/cloudwatch-dashboard.png)
+
+- Clicks per button
+- CloudFront requests, bandwidth, and 4xx/5xx error rates
+- Tracker Lambda invocations and errors
+
+### Design notes
+- Everything (Lambda, DynamoDB, API, IAM, dashboard) is defined in Terraform under `terraform/`.
+- API Gateway throttling (burst 10, rate 5 req/s) limits fake or abusive traffic.
+- Least-privilege IAM: the Lambda can only `UpdateItem` on one table and write to its own log group.
+- Designed to stay inside the AWS free tier (on-demand DynamoDB, 10 custom metrics).
+
 ## Roadmap
 
 - [ ] Custom domain with HTTPS
