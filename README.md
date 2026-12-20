@@ -155,7 +155,7 @@ Push to `main`. The workflow syncs the site to S3 and invalidates the CloudFront
 ## Roadmap
 
 - [ ] Custom domain with HTTPS
-- [ ] Contact section
+- [x] Contact section
 - [ ] Project demo videos linked to their GitHub repositories
 - [ ] Live DevOps dashboard section
 
